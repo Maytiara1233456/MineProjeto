@@ -1,0 +1,69 @@
+@import url('base.css');
+
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto-claro);
+    
+
+}
+
+header img {
+    width: 93px;
+
+}
+
+header .empresa {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+
+
+}
+
+.nav-custom{
+    background-color: var(--cor-menu);
+}
+.navbar-nav{
+    gap:15px ;
+}
+
+.nav-link{
+color: var(--cor-letra-home);
+box-shadow: 0 2px 3px rgb(219, 126, 207);
+border-radius: 12px;
+
+
+}
+
+.nav-link:hover{
+    color: var(--cor-texto-claro);
+box-shadow: 0 16px 30px rgb(224, 77, 187);
+transform: translateY(200px);
+transition: box-shadow 0.3s ease, transform 0.3s ease ;
+
+}
+
+main{
+    
+    width: 90%;
+    margin: 10px auto;
+    max-width: 1200px;
+    border-radius: 10px;
+    background-color: #f8c0ee;
+    padding: 10px;
+
+}
+
+
+
+@media screen and (max-width:600px){
+header {
+
+    flex-direction:column;
+}
+
+}

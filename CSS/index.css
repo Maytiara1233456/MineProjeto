@@ -1,0 +1,74 @@
+.dest{
+    height: 200px ;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("../Imagens/ChatGPT\ Image\ 1\ de\ jul.\ de\ 2025\,\ 14_39_23.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    font-size: 3vw;
+    text-align: center;
+    text-shadow: 1px 1px 0 #424042,
+    2px 2px 4px #7e747c;
+    font-weight: bold;
+}
+
+section{
+    padding: 20px;
+    margin: 20px 0;
+    background: linear-gradient(to right,#123b77);
+    border-radius: 10px;
+
+}
+
+section h2{
+text-align: center;
+border-bottom: 2px solid #1784a5;
+font-family: var(--font-principal);
+}
+
+section .msn{
+    display: flex;
+    gap: 15px;
+    align-items: center;
+
+}
+
+section .msn img{
+
+    width: 20%;
+    height: auto;
+}
+
+
+section p, ul{
+    font-family: var(--font-secundaria);
+}
+
+@media screen and (max-width:768px) {
+
+    main{
+        width:100%;
+    }
+   section .msn{
+    flex-direction: column;
+   } 
+
+section p,ul{
+    text-align: justify;
+}
+section .msn img{
+
+    width: 100%;
+    height: auto;
+}
+
+
+.dest{
+    padding: 10px;
+    display: none;
+}
+
+}
+
