@@ -10,7 +10,7 @@ define('DB_USER', 'root');
 if (!defined('DB_PASS'))
 define('DB_PASS', '');
 if (!defined('DB_NAME'))
-define('DB_NAME', 'fazenda_3a'); 
+define('DB_NAME', 'mineprojeto'); 
 
 try {
     switch (DB_DRIVER) {

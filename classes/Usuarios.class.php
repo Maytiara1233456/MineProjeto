@@ -7,23 +7,46 @@ class Usuarios extends CRUD
     private $nome;
     private $email;
     private $senha;
-    private $foto; // campo da foto
+    private $foto;
 
-    public function getId() { return $this->id; }
-    public function setId($id) { $this->id = $id; }
+    // Getters e Setters
+    public function getId() {
+         return $this->id; 
+        }
+    public function setId($id) { 
+        $this->id = $id;
+     }
 
-    public function getNome() { return $this->nome; }
-    public function setNome($nome) { $this->nome = $nome; }
+    public function getNome() {
+         return $this->nome;
+         }
+    public function setNome($nome) { 
+        $this->nome = $nome; 
+    }
 
-    public function getEmail() { return $this->email; }
-    public function setEmail($email) { $this->email = $email; }
+    public function getEmail() { 
+        return $this->email;
+    
+    }
+    public function setEmail($email) { 
+        $this->email = $email;
+     }
 
-    public function getSenha() { return $this->senha; }
-    public function setSenha($senha) { $this->senha = $senha; }
+    public function getSenha() { 
+        return $this->senha;
+     }
+    public function setSenha($senha) {
+         $this->senha = $senha;
+         }
 
-    public function getFoto() { return $this->foto; }
-    public function setFoto($foto) { $this->foto = $foto; }
+    public function getFoto() { 
+        return $this->foto;
+     }
+    public function setFoto($foto) {
+         $this->foto = $foto;
+         }
 
+  
     public function add()
     {
         try {
@@ -34,10 +57,8 @@ class Usuarios extends CRUD
             $stmt->bindParam(':email', $this->email);
             $stmt->bindParam(':senha', $this->senha);
             $stmt->bindParam(':foto', $this->foto);
-
             $stmt->execute();
             return true;
-
         } catch (PDOException $e) {
             if ($e->getCode() == 23000) {
                 $msg = $e->getMessage();
@@ -53,6 +74,32 @@ class Usuarios extends CRUD
         }
     }
 
+    
+    public function update(string $campo, int $id)
+    {
+        try {
+            $camposPermitidos = ['nome', 'email', 'senha', 'foto'];
+            if (!in_array($campo, $camposPermitidos)) {
+                return "Campo inválido para atualização.";
+            }
+
+            $sql = "UPDATE {$this->table} SET $campo = :valor WHERE id_usuario = :id";
+            $stmt = $this->db->prepare($sql);
+            $valor = $this->$campo;
+
+            if ($campo === 'senha') {
+                $valor = password_hash($valor, PASSWORD_DEFAULT);
+            }
+
+            $stmt->bindParam(':valor', $valor);
+            $stmt->bindParam(':id', $id);
+            return $stmt->execute();
+        } catch (PDOException $e) {
+            return "Erro ao atualizar: " . $e->getMessage();
+        }
+    }
+
+   
     public function uploadFoto($arquivo)
     {
         $diretorio = "uploads/";
@@ -71,6 +118,7 @@ class Usuarios extends CRUD
         return false;
     }
 
+ 
     public function login()
     {
         $sql = "SELECT * FROM {$this->table} WHERE nome = :nome";
@@ -82,6 +130,7 @@ class Usuarios extends CRUD
             if (session_status() === PHP_SESSION_NONE) {
                 session_start();
             }
+
             $usuario = $stmt->fetch(PDO::FETCH_OBJ);
             if (password_verify($this->senha, $usuario->senha)) {
                 $_SESSION['user_id'] = $usuario->id_usuario;
@@ -93,59 +142,18 @@ class Usuarios extends CRUD
         return "Usuário ou senha incorreta. Por favor, tente novamente.";
     }
 
-    public function logout()
-    {
-        session_unset();
-        session_destroy();
-        header("Location:index.php");
-        exit();
-    }
 
-    public function atualiza_email()
+
+  
+    public function listarTodos()
     {
         try {
-            $sql = "SELECT * FROM $this->table WHERE nome = :nome";
+            $sql = "SELECT * FROM {$this->table}";
             $stmt = $this->db->prepare($sql);
-            $stmt->bindParam(':nome', $this->nome);
             $stmt->execute();
-            if ($stmt->rowCount() > 0) {
-                $usuario = $stmt->fetch(PDO::FETCH_OBJ);
-                if (password_verify($this->senha, $usuario->senha)) {
-                    $sql = "UPDATE $this->table SET email = :email WHERE nome = :nome";
-                    $stmt = $this->db->prepare($sql);
-                    $stmt->bindParam(':email', $this->email, PDO::PARAM_STR);
-                    $stmt->bindParam(':nome', $this->nome);
-                    return $stmt->execute();
-                }
-                return 'Usuário ou senha incorreta. Por favor, tente novamente.';
-            }
+            return $stmt->fetchAll(PDO::FETCH_OBJ);
         } catch (PDOException $e) {
-            return 'Erro no sistema, contate o administrador';
-        }
-    }
-
-    public function alterarSenha($senhaAtual)
-    {
-        try {
-            $sql = "SELECT * FROM $this->table WHERE nome = :nome";
-            $stmt = $this->db->prepare($sql);
-            $stmt->bindParam(':nome', $this->nome, PDO::PARAM_STR);
-            $stmt->execute();
-            if ($stmt->rowCount() > 0) {
-                $usuario = $stmt->fetch(PDO::FETCH_OBJ);
-                if ($usuario && password_verify($senhaAtual, $usuario->senha)) {
-                    $novaSenhaHash = password_hash($this->senha, PASSWORD_DEFAULT);
-                    $sql = "UPDATE $this->table SET senha = :novaSenha WHERE nome = :nome";
-                    $stmt = $this->db->prepare($sql);
-                    $stmt->bindParam(':novaSenha', $novaSenhaHash, PDO::PARAM_STR);
-                    $stmt->bindParam(':nome', $this->nome, PDO::PARAM_STR);
-                    return $stmt->execute();
-                }
-            } else {
-                return false;
-            }
-        } catch (PDOException $e) {
-            return false;
+            return []; 
         }
     }
 }

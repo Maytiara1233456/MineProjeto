@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="CSS/baseAdmin.css">
+    <link rel="stylesheet" href="CSS/base.css">
     <title>Gerenciar Usuário</title>
 </head>
 
@@ -28,7 +28,7 @@
             $usuario = $edtUsuario->search("id_usuario", $idUsuario);
         }
         ?>
-        <form method="post" action="dbUsuario.php" enctype="multipart/form-data" class="row g-3 mt-3">
+        <form method="post" action="dbUsuarios.php" enctype="multipart/form-data" class="row g-3 mt-3">
             <input type="hidden" name="idUsuario" value="<?php echo $usuario->id_usuario ?? null; ?>">
 
             <div class="col-md-6">
